@@ -1,0 +1,179 @@
+/**
+ * Custom CSS for the Office Add-in task pane
+ * Clean, modern design without external libraries
+ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #323130;
+  background-color: #ffffff;
+  padding: 16px;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #edebe9;
+}
+
+.header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #323130;
+  margin-bottom: 4px;
+}
+
+.header p {
+  font-size: 13px;
+  color: #605e5c;
+  margin-top: 4px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-section {
+  background-color: #f3f2f1;
+  border-left: 4px solid #0078d4;
+  padding: 12px 16px;
+  border-radius: 4px;
+}
+
+.info-section h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #323130;
+  margin-bottom: 8px;
+}
+
+.info-section ul {
+  list-style-position: inside;
+  padding-left: 0;
+  color: #605e5c;
+  font-size: 13px;
+}
+
+.info-section li {
+  margin-bottom: 4px;
+}
+
+.button-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#redact-button {
+  background-color: #0078d4;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+#redact-button:hover:not(:disabled) {
+  background-color: #106ebe;
+  transform: translateY(-1px);
+}
+
+#redact-button:active:not(:disabled) {
+  background-color: #005a9e;
+  transform: translateY(0);
+}
+
+#redact-button:disabled {
+  background-color: #c8c6c4;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+#loading-indicator {
+  display: none;
+  text-align: center;
+  padding: 8px;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #f3f2f1;
+  border-top-color: #0078d4;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#status-message {
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.status-info {
+  background-color: #deecf9;
+  color: #004578;
+  border-left: 4px solid #0078d4;
+}
+
+.status-success {
+  background-color: #dff6dd;
+  color: #107c10;
+  border-left: 4px solid #107c10;
+}
+
+.status-error {
+  background-color: #fde7e9;
+  color: #a80000;
+  border-left: 4px solid #a80000;
+}
+
+.footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #edebe9;
+  font-size: 12px;
+  color: #605e5c;
+  text-align: center;
+}
+

@@ -1,31 +1,54 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Doco Task Pane Add-in</title>
-
-    <!-- Office JavaScript API -->
-    <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
-
-    <!-- Template styles -->
-    <style>
-        body {
-            font-family: "Segoe UI", "Segoe UI Web (West European)", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
-            font-size: 14px;
-            margin: 0;
-            padding: 10px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Document Redaction Add-in</title>
+  
+  <!-- Office JavaScript API -->
+  <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/src/styles.css" />
 </head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Document Redaction</h1>
+      <p>Redact sensitive information and add confidentiality header</p>
+    </div>
 
-<body class="">
-    <main id="app-body">
-        <h1>Doco Challenge</h1>
-    </main>
-    <script type="text/javascript" src="taskpane.js"></script>
+    <div class="content">
+      <div class="info-section">
+        <h2>What this add-in does:</h2>
+        <ul>
+          <li>Enables Track Changes (if supported)</li>
+          <li>Inserts a confidential header</li>
+          <li>Redacts emails, phone numbers, and SSNs</li>
+        </ul>
+      </div>
+
+      <div class="button-container">
+        <button id="redact-button" type="button">
+          Redact Document
+        </button>
+        
+        <div id="loading-indicator">
+          <div class="spinner"></div>
+        </div>
+
+        <div id="status-message" class="status-message status-info">
+          Ready to redact document
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Document Redaction Add-in v1.0.0</p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/taskpane.ts"></script>
 </body>
-
 </html>

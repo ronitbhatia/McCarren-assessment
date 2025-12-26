@@ -2,18 +2,19 @@
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
-  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
   <Id>c495822f-cbcc-454a-8fe1-5a8ab0264834</Id>
   <Version>1.0.0.0</Version>
-  <ProviderName>Contoso</ProviderName>
+  <ProviderName>McCarren</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
-  <DisplayName DefaultValue="Add headers" />
-  <Description DefaultValue="Add headers to Word documents as they are opened." />
+  <DisplayName DefaultValue="Document Redaction Add-in" />
+  <Description DefaultValue="Redact sensitive information and add confidentiality headers to Word documents." />
   <IconUrl DefaultValue="https://localhost:3000/icon.png" />
   <HighResolutionIconUrl DefaultValue="https://localhost:3000/icon.png" />
   <SupportUrl DefaultValue="https://www.contoso.com/help" />
   <AppDomains>
-    <AppDomain>https://www.contoso.com</AppDomain>
+    <AppDomain>https://localhost:3000</AppDomain>
   </AppDomains>
   <Hosts>
     <Host Name="Document" />
@@ -75,14 +76,14 @@
         <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/index.html" />
       </bt:Urls>
       <bt:ShortStrings>
-        <bt:String id="GetStarted.Title" DefaultValue="Get started with your sample add-in!" />
-        <bt:String id="CommandsGroup.Label" DefaultValue="Doco Challenge" />
-        <bt:String id="TaskpaneButton.Label" DefaultValue="Show Taskpane" />
+        <bt:String id="GetStarted.Title" DefaultValue="Get started with Document Redaction!" />
+        <bt:String id="CommandsGroup.Label" DefaultValue="Document Redaction" />
+        <bt:String id="TaskpaneButton.Label" DefaultValue="Show Redaction Panel" />
       </bt:ShortStrings>
       <bt:LongStrings>
         <bt:String id="GetStarted.Description"
-          DefaultValue="Your sample add-in loaded successfully. Go to the HOME tab and click the 'Show Task Pane' button to get started." />
-        <bt:String id="TaskpaneButton.Tooltip" DefaultValue="Click to show the task pane" />
+          DefaultValue="Your Document Redaction add-in loaded successfully. Go to the HOME tab and click the 'Show Redaction Panel' button to get started." />
+        <bt:String id="TaskpaneButton.Tooltip" DefaultValue="Click to show the redaction task pane" />
       </bt:LongStrings>
     </Resources>
   </VersionOverrides>

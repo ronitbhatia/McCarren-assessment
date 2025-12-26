@@ -1,55 +1,165 @@
-# Challenge: Document Redaction with Tracking & Confidentiality Header
+# Document Redaction Add-in
 
-Create a button that will redact sensitive information from a Word document, add a confidentiality header, and enable the Tracking Changes feature to log these modifications.
+A Microsoft Word Office Add-in that automatically redacts sensitive information (emails, phone numbers, Social Security Numbers) from documents, adds a confidentiality header, and enables Track Changes to log all modifications.
 
-## Requirements:
+## Features
 
-1. **Redact Sensitive Information**
-    - Retrieve the document's complete content
-    - Locate and identify sensitive information (emails, phone numbers, social security numbers)
-    - Replace this information with redaction markers in the document
-2. **Add Confidential Header**
-    - Insert a header at the top of the document stating "CONFIDENTIAL DOCUMENT"
-    - Ensure this header addition is tracked by the Tracking Changes feature
-3. **Enable Tracking Changes**
-    - Use the Office Tracking Changes API to enable tracking changes
-    - Make sure to only use Tracking Changes if the Word API is available
-    [Word JavaScript API requirement set 1.5 - Office Add-ins | Microsoft Learn](https://learn.microsoft.com/en-us/javascript/api/requirement-sets/word/word-api-1-5-requirement-set?view=word-js-preview)
+- **Automatic Redaction**: Identifies and redacts emails, phone numbers, and SSNs
+- **Confidentiality Header**: Inserts "CONFIDENTIAL DOCUMENT" header at the top of documents
+- **Track Changes Integration**: Enables Word's Track Changes feature (when supported) to log all modifications
+- **Clean UI**: Modern, responsive task pane interface built with custom CSS
+- **Error Handling**: Graceful handling of unsupported Word versions and errors
 
-## Technical Requirements
+## Project Structure
 
-- Code must be with TypeScript.
-- You are free to use any framework or build tool (Vite, Next.js, etc.),  DON'T use the minimum setup of this repo.
-- Use self written CSS for styling instead of external libraries, we expect good design and craftsmanship.
-- The solution must run in Word on the web or Word desktop.
-- Don't create a public forked repository, otherwise your solution will be disqualified. Share your solution as a private repository or a zip file.
-- One of the evaluation criteria will be code quality, so please ensure your code is clean, well-structured, and follows best practices and crasftsmanship (non AI).
+```
+office-challenge/
+├── src/
+│   ├── services/          # Business logic modules
+│   │   ├── document-service.ts    # Document operations (Track Changes, headers)
+│   │   ├── redaction-service.ts   # Redaction engine
+│   │   └── workflow-service.ts   # Workflow orchestration
+│   ├── ui/                # UI components
+│   │   └── ui-controller.ts      # UI event handling and state management
+│   ├── utils/             # Utility functions
+│   │   └── word-api.ts           # Word API initialization and detection
+│   ├── taskpane.ts        # Main entry point
+│   └── styles.css         # Custom CSS styles
+├── index.html             # Task pane HTML
+├── manifest.xml           # Office Add-in manifest
+├── vite.config.ts         # Vite build configuration
+├── tsconfig.json          # TypeScript configuration
+└── package.json           # Dependencies and scripts
+```
 
+## Prerequisites
 
-## Testing Your Solution
-Use the attached Document-To-Be-Redacted.docx file to test your solution. The document contains various instances of sensitive information that should be redacted when your add-in is executed.
+- Node.js (v16 or higher)
+- npm or yarn
+- Microsoft Word (desktop or web)
+- Office Add-in development certificates (installed automatically)
 
-We will use a different document to evaluate your solution, so ensure that your redaction logic is robust and can handle various scenarios.
+## Installation
 
+1. Clone or download this repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-## Run the Challenge
+## Running the Add-in
 
-1. We recommend cloning the repository to your local machine to get started.
-2. `npm install`
-3. `npm start`
-   - Starts local server on port 3000.
-   - Compiles TypeScript.
-   - Attempts to sideload to Word.
+1. Start the development server:
+   ```bash
+   npm start
+   ```
+   
+   This command will:
+   - Start the Vite dev server on `https://localhost:3000`
+   - Attempt to sideload the add-in to Word automatically
 
-If automatic sideloading fails, please [sideload the manifest manually](https://learn.microsoft.com/office/dev/add-ins/testing/sideload-office-add-ins-for-testing).
+2. If automatic sideloading fails:
+   - Open Microsoft Word
+   - Go to **Insert** > **Add-ins** > **My Add-ins**
+   - Select **Upload My Add-in**
+   - Choose `manifest.xml` from this project directory
 
+3. Once loaded:
+   - Go to the **Home** tab in Word
+   - Click the **"Show Redaction Panel"** button in the ribbon
+   - The task pane will open on the right side
 
-## Submission
+## Usage
 
-1. Ensure your solution meets all the requirements outlined above.
-2. Share your solution as a zip file (without the node_modules folder).
-3. Include any necessary instructions to run and test your solution, BUT it should be straightforward to run following the steps in the "Run the Challenge" section.
-4. Submit your solution to yotam.segal@mccarren.ai before the deadline specified in the challenge announcement.
+1. Open a Word document containing sensitive information
+2. Click the **"Redact Document"** button in the task pane
+3. The add-in will:
+   - Enable Track Changes (if supported by your Word version)
+   - Insert a "CONFIDENTIAL DOCUMENT" header at the top
+   - Redact all emails, phone numbers, and SSNs
+4. Review the status message for results
+5. Check the document to see redacted content and tracked changes
 
-Good luck, and we look forward to seeing your innovative solutions!
+## Testing
 
+Use the provided `Document-To-Be-Redacted.docx` file to test the add-in. The document contains various instances of sensitive information that should be redacted.
+
+**Note**: The solution is designed to work with any Word document, not just the test document. The redaction logic uses robust pattern matching to identify sensitive information.
+
+## Build for Production
+
+To build the add-in for production:
+
+```bash
+npm run build
+```
+
+The compiled files will be in the `dist/` directory. Serve these files over HTTPS to use the add-in.
+
+## Technical Details
+
+### Word API Requirement Sets
+
+- **Requirement Set 1.5+**: Required for Track Changes support
+- **Requirement Set 1.1+**: Required for basic document operations
+
+The add-in gracefully handles environments where Track Changes is not supported.
+
+### Redaction Patterns
+
+- **Emails**: Standard email format (user@domain.com)
+- **Phone Numbers**: Multiple formats including:
+  - (123) 456-7890
+  - 123-456-7890
+  - 123.456.7890
+  - +1 123-456-7890
+- **SSNs**: Format XXX-XX-XXXX
+
+### Architecture
+
+The codebase follows a clean architecture pattern:
+- **Services**: Business logic separated by concern
+- **UI**: Presentation layer isolated from business logic
+- **Utils**: Reusable utility functions
+- **Type Safety**: Full TypeScript with strict mode enabled
+
+## Troubleshooting
+
+### Add-in doesn't load
+- Ensure you're using HTTPS (required for Office Add-ins)
+- Check that the dev server is running on port 3000
+- Verify the manifest.xml is valid: `npm run validate`
+
+### Track Changes not working
+- Track Changes requires Word API requirement set 1.5+
+- Check Word version compatibility
+- The add-in will continue without Track Changes if not supported
+
+### Redaction not finding items
+- Ensure the document contains text (not just images)
+- Check that patterns match common formats
+- Review the status message for redaction count
+
+## Development
+
+### File Structure Guidelines
+
+- **Services**: Pure business logic, no UI dependencies
+- **UI**: Handles user interactions and displays feedback
+- **Utils**: Shared utilities used across modules
+- **Styles**: All CSS in `styles.css`, no inline styles
+
+### Code Quality
+
+- TypeScript strict mode enabled
+- Clear separation of concerns
+- Comprehensive error handling
+- Readable, maintainable code structure
+
+## License
+
+This project is part of a coding challenge submission.
+
+## Support
+
+For issues or questions, please contact the challenge administrators.
