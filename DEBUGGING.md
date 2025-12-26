@@ -17,22 +17,22 @@
 
 Look for these log messages in order:
 
-1. ✅ `"Initializing add-in..."` - Add-in started loading
-2. ✅ `"Office.js loaded, initializing Office..."` - Office.js is available
-3. ✅ `"Office initialized successfully"` - Office is ready
-4. ✅ `"UI controller initialized"` - UI is set up
-5. ✅ `"Add-in initialization complete"` - Everything loaded
+1. `"Initializing add-in..."` - Add-in started loading
+2. `"Office.js loaded, initializing Office..."` - Office.js is available
+3. `"Office initialized successfully"` - Office is ready
+4. `"UI controller initialized"` - UI is set up
+5. `"Add-in initialization complete"` - Everything loaded
 
 ### Step 3: Test the Button
 
 When you click **"Redact Document"**, you should see:
 
-1. ✅ `"Redact button clicked"`
-2. ✅ `"Starting redaction workflow..."`
-3. ✅ `"Step 1: Enabling Track Changes..."`
-4. ✅ `"Step 2: Inserting confidential header..."`
-5. ✅ `"Step 3: Performing redaction..."`
-6. ✅ `"Workflow completed successfully"`
+1. `"Redact button clicked"`
+2. `"Starting redaction workflow..."`
+3. `"Step 1: Enabling Track Changes..."`
+4. `"Step 2: Inserting confidential header..."`
+5. `"Step 3: Performing redaction..."`
+6. `"Workflow completed successfully"`
 
 ## Common Issues and Solutions
 
@@ -124,13 +124,13 @@ When you click **"Redact Document"**, you should see:
 
 ## Quick Diagnostic Checklist
 
-- [ ] Server is running (`npm start`)
-- [ ] Task pane is open in Word
-- [ ] Browser console is open (F12 or Inspect)
-- [ ] No red errors in console
-- [ ] Document is open and has content
-- [ ] Button is visible and clickable
-- [ ] Console shows initialization logs
+- Server is running (`npm start`)
+- Task pane is open in Word
+- Browser console is open (F12 or Inspect)
+- No red errors in console
+- Document is open and has content
+- Button is visible and clickable
+- Console shows initialization logs
 
 ## Getting Help
 

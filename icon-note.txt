@@ -1,0 +1,1 @@
+A 16x16, 32x32, or 80x80 PNG icon should be placed here
